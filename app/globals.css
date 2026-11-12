@@ -1,8 +1,13 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
+
 :root {
-  color-scheme: light;
-  font-family: system-ui, sans-serif;
-  color: #26251f;
-  background: #f5f3ef;
+  color-scheme: dark;
+  font-family: "DM Sans", sans-serif;
+  color: #f5f5f0;
+  background: #101311;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -10,44 +15,168 @@
 }
 
 body {
+  min-width: 320px;
   min-height: 100vh;
   margin: 0;
-  padding: 48px 20px;
-  display: grid;
-  place-items: center;
 }
 
-.card {
-  width: min(100%, 440px);
-  padding: 32px;
-  border: 1px solid #e6e2da;
-  border-radius: 20px;
-  background: #fff;
-  box-shadow: 0 12px 36px #28241b0d;
+.construction {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  overflow: hidden;
+  place-items: center;
+  padding: 48px 24px;
+  background:
+    radial-gradient(ellipse at 50% 42%, #283b2b 0%, #18221b 34%, transparent 68%),
+    #101311;
+}
+
+.construction::before,
+.construction::after {
+  position: absolute;
+  width: 320px;
+  height: 320px;
+  border: 1px solid #c4f07c18;
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.construction::before {
+  transform: scale(1.55);
+}
+
+.construction::after {
+  transform: scale(2.2);
+}
+
+.construction__content {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 680px);
+  text-align: center;
+}
+
+.construction__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 24px;
+  color: #c4f07c;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.construction__eyebrow::before,
+.construction__eyebrow::after {
+  width: 20px;
+  height: 1px;
+  background: currentColor;
+  content: "";
+  opacity: 0.7;
 }
 
 h1 {
-  margin: 0 0 8px;
-  font-size: 1.8rem;
+  margin: 0 auto 22px;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.7rem, 7vw, 5.25rem);
+  font-weight: 600;
+  letter-spacing: -0.065em;
+  line-height: 0.98;
+  text-wrap: balance;
 }
 
-p {
-  margin: 0 0 24px;
-  color: #706d65;
+.construction__message {
+  max-width: 590px;
+  margin: 0 auto;
+  color: #c0c8bf;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.75;
+  text-wrap: pretty;
 }
 
-ul {
-  display: grid;
+.construction__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
+  min-height: 48px;
+  margin-top: 28px;
+  padding: 0 22px;
+  border: 1px solid #c4f07c;
+  border-radius: 999px;
+  background: #c4f07c;
+  color: #101311;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 160ms ease, transform 160ms ease;
 }
 
-li {
-  padding: 13px 16px;
-  border: 1px solid #eeece7;
-  border-radius: 12px;
-  background: #faf9f7;
-  font-size: 1.05rem;
+.construction__button:hover {
+  transform: translateY(-2px);
+  background: #d5f99a;
+}
+
+.construction__button:focus-visible {
+  outline: 3px solid #f5f5f0;
+  outline-offset: 4px;
+}
+
+.content-count {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  min-width: 260px;
+  margin: 42px auto 0;
+  padding: 20px 30px 18px;
+  border: 1px solid #c4f07c35;
+  border-radius: 16px;
+  background: #c4f07c0b;
+  box-shadow: 0 0 60px #c4f07c0c;
+}
+
+.content-count__number {
+  color: #c4f07c;
+  font-family: "Space Grotesk", sans-serif;
+  font-size: clamp(2.25rem, 7vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.content-count__label {
+  color: #d5dcd2;
+  font-size: 0.85rem;
+}
+
+.content-count__unavailable {
+  max-width: 250px;
+  margin: 0;
+  color: #d5dcd2;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.confetti {
+  position: fixed;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti canvas {
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
 }
