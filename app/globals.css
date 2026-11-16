@@ -1,8 +1,6 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 :root {
   color-scheme: dark;
-  font-family: "DM Sans", sans-serif;
+  font-family: var(--font-dm-sans), sans-serif;
   color: #f5f5f0;
   background: #101311;
   font-synthesis: none;
@@ -81,7 +79,7 @@ body {
 
 h1 {
   margin: 0 auto 22px;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(2.7rem, 7vw, 5.25rem);
   font-weight: 600;
   letter-spacing: -0.065em;
@@ -142,7 +140,7 @@ h1 {
 
 .content-count__number {
   color: #c4f07c;
-  font-family: "Space Grotesk", sans-serif;
+  font-family: var(--font-space-grotesk), sans-serif;
   font-size: clamp(2.25rem, 7vw, 3.5rem);
   font-weight: 700;
   letter-spacing: -0.06em;
