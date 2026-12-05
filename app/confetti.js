@@ -8,7 +8,9 @@ export default function FallingConfetti() {
   const [motionAllowed, setMotionAllowed] = useState(false);
 
   useEffect(() => {
-    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motionPreference = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    );
     const updateMotionPreference = () =>
       setMotionAllowed(!motionPreference.matches);
     const updateSize = () =>

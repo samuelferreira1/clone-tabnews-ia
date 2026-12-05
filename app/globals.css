@@ -26,7 +26,12 @@ body {
   place-items: center;
   padding: 48px 24px;
   background:
-    radial-gradient(ellipse at 50% 42%, #283b2b 0%, #18221b 34%, transparent 68%),
+    radial-gradient(
+      ellipse at 50% 42%,
+      #283b2b 0%,
+      #18221b 34%,
+      transparent 68%
+    ),
     #101311;
 }
 
@@ -110,7 +115,9 @@ h1 {
   color: #101311;
   font-weight: 700;
   text-decoration: none;
-  transition: background-color 160ms ease, transform 160ms ease;
+  transition:
+    background-color 160ms ease,
+    transform 160ms ease;
 }
 
 .construction__button:hover {
