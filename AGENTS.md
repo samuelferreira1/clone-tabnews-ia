@@ -5,14 +5,30 @@
 - Este projeto usa Next.js com App Router. Rotas e layouts ficam em `app/`.
 - A página inicial fica em `app/page.js`; estilos globais ficam em `app/globals.css` e são importados por `app/layout.js`.
 - O idioma padrão da interface é português do Brasil (`pt-BR`). Mantenha o atributo `lang` do layout coerente com o idioma da interface.
+- `CLAUDE.md` apenas importa este arquivo (`@AGENTS.md`). Mantenha as instruções aqui, não lá.
+- `.agents/skills/` contém skills de terceiros instaladas e registradas em `skills-lock.json`. Não edite nem formate esses arquivos manualmente.
 
 ## Dependências e comandos
 
 - `package.json` e `package-lock.json` são as fontes de verdade para dependências e versões. Ao alterar dependências, mantenha ambos sincronizados.
-- Use os scripts já definidos no `package.json` para desenvolvimento (`npm run dev`), build (`npm run build`) e produção (`npm start`).
+- Use os scripts já definidos no `package.json`:
+  - `npm run dev`: servidor de desenvolvimento.
+  - `npm run build`: build de produção.
+  - `npm start`: servidor de produção (requer `npm run build` antes).
+  - `npm run lint`: ESLint. O Next.js 16 não tem mais `next lint`; use este script.
+  - `npm run format`: formata os arquivos com Prettier.
+  - `npm run format:check`: verifica a formatação sem alterar arquivos.
 - Não edite `node_modules/` nem `.next/`; são diretórios gerados e ignorados pelo Git.
+
+## Lint e formatação
+
+- O ESLint usa flat config em `eslint.config.mjs`, com `eslint-config-next/core-web-vitals` e `eslint-config-prettier/flat` para evitar conflito com o Prettier.
+- O Prettier usa as regras padrão (`.prettierrc` vazio). Arquivos ignorados ficam em `.prettierignore`; o Prettier também respeita o `.gitignore`.
+- O `prettier` é instalado com versão exata no `package.json` para evitar mudanças de formatação entre versões.
+- Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
 
 ## Implementação
 
 - Prefira componentes de servidor; adicione a diretiva `"use client"` somente quando a funcionalidade precisar de estado, efeitos ou APIs do navegador.
 - Preserve HTML semântico e acessibilidade ao alterar a interface.
+- O confete da página inicial (`app/confetti.js`) não é exibido quando o usuário prefere movimento reduzido (`prefers-reduced-motion: reduce`). Esse comportamento é intencional; não o trate como bug.
