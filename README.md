@@ -10,3 +10,14 @@ npm run dev
 ```
 
 Abra [http://localhost:3000](http://localhost:3000) no navegador.
+
+## Verificações
+
+Antes de abrir um pull request, rode:
+
+```bash
+npm run lint
+npm run format:check
+```
+
+As mesmas verificações rodam automaticamente nos pull requests pelo GitHub Actions (`.github/workflows/linting.yml`).
