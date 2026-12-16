@@ -27,6 +27,7 @@
 - O `prettier` é instalado com versão exata no `package.json` para evitar mudanças de formatação entre versões.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
 - Há um hook de pre-commit (Husky, em `.husky/pre-commit`) que roda o lint-staged nos arquivos em stage. A configuração fica na chave `lint-staged` do `package.json`: arquivos JS passam por `eslint --max-warnings=0 --fix` e depois `prettier --write`; os demais, por `prettier --ignore-unknown --write`. O hook é instalado pelo script `prepare` ao rodar `npm install`. Não use `--no-verify` para contornar falhas.
+- O workflow `.github/workflows/linting.yml` roda nos pull requests, em jobs separados, `npm run lint -- --max-warnings=0` e `npm run format:check`.
 
 ## Implementação
 
