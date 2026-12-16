@@ -11,6 +11,17 @@ npm run dev
 
 Abra [http://localhost:3000](http://localhost:3000) no navegador.
 
+## Banco de dados local
+
+O Postgres 19.0 roda no Docker (`compose.yaml`), com as credenciais definidas em `.env.development`:
+
+```bash
+docker compose up -d --wait # sobe o banco
+docker compose down         # para o banco e mantém os dados
+```
+
+As credenciais só são aplicadas na criação do banco. Para alterá-las depois, recrie-o com `docker compose down -v`, que **apaga os dados locais**.
+
 ## Verificações
 
 Antes de abrir um pull request, rode:
@@ -18,6 +29,7 @@ Antes de abrir um pull request, rode:
 ```bash
 npm run lint
 npm run format:check
+docker compose up -d --wait # os testes usam o banco local
 npm test
 ```
 

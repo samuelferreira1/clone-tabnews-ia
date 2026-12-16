@@ -4,6 +4,8 @@
 
 - Este projeto usa Next.js com App Router. Rotas e layouts ficam em `app/`.
 - A página inicial fica em `app/page.js`; estilos globais ficam em `app/globals.css` e são importados por `app/layout.js`.
+- Rotas de API ficam em `app/api/v1/`, em arquivos `route.js`. O acesso ao banco passa por `infra/database.js`.
+- O banco local é um Postgres no Docker, definido em `compose.yaml`, com as credenciais em `.env.development`. Suba-o com `docker compose up -d --wait`.
 - O idioma padrão da interface é português do Brasil (`pt-BR`). Mantenha o atributo `lang` do layout coerente com o idioma da interface.
 - `CLAUDE.md` apenas importa este arquivo (`@AGENTS.md`). Mantenha as instruções aqui, não lá.
 - `.agents/skills/` contém skills de terceiros instaladas e registradas em `skills-lock.json`. Não edite nem formate esses arquivos manualmente.
@@ -24,7 +26,7 @@
 
 ## Lint e formatação
 
-- O ESLint usa flat config em `eslint.config.mjs`, com `eslint-config-next/core-web-vitals` e `eslint-config-prettier/flat` para evitar conflito com o Prettier.
+- O ESLint usa flat config em `eslint.config.mjs`, com `eslint-config-next/core-web-vitals`, as regras recomendadas do `@vitest/eslint-plugin` (só em `tests/**/*.test.js`) e `eslint-config-prettier/flat` para evitar conflito com o Prettier.
 - O Prettier usa as regras padrão (`.prettierrc` vazio). Arquivos ignorados ficam em `.prettierignore`; o Prettier também respeita o `.gitignore`.
 - O `prettier` é instalado com versão exata no `package.json` para evitar mudanças de formatação entre versões.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
@@ -33,9 +35,11 @@
 
 ## Testes
 
+- Toda rota precisa de um teste E2E, que acesse o servidor e o banco de verdade por HTTP. Não use mocks nem chame o handler diretamente. O caminho do teste espelha o da rota: `app/api/v1/status/route.js` é testada em `tests/api/v1/status.test.js`.
+- Os testes exigem o banco local no ar.
 - O Vitest é configurado em `vitest.config.mjs`; os testes ficam em `tests/**/*.test.js`.
-- `tests/global-setup.mjs` sobe o build com `next start` em uma porta livre e fornece a URL aos testes via `inject("baseUrl")`. Rodar `vitest` diretamente exige um build existente em `.next/`.
-- O workflow `.github/workflows/tests.yml` roda `npm test` nos pull requests.
+- `tests/global-setup.mjs` sobe o build com `next start` em uma porta livre e fornece a URL aos testes via `inject("baseUrl")`. Também carrega o `.env.development`, que o `next start` não lê. Rodar `vitest` diretamente exige um build existente em `.next/`.
+- O workflow `.github/workflows/tests.yml` sobe o banco com Docker Compose e roda `npm test` nos pull requests.
 
 ## Implementação
 
