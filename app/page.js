@@ -23,7 +23,7 @@ export default async function Home() {
     <main className="construction">
       <Confetti />
       <div className="construction__content">
-        <span className="construction__eyebrow">Em construção</span>
+        <span className="construction__eyebrow">Página quebrada</span>
         <h1>Estamos preparando algo especial.</h1>
         <p className="construction__message">
           Esse projeto se trata de um clone do site TabNews que está sendo
