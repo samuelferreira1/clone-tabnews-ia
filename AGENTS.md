@@ -18,6 +18,8 @@
   - `npm run lint`: ESLint. O Next.js 16 não tem mais `next lint`; use este script.
   - `npm run format`: formata os arquivos com Prettier.
   - `npm run format:check`: verifica a formatação sem alterar arquivos.
+  - `npm test`: faz o build de produção e roda os testes do Vitest uma vez.
+  - `npm run test:watch`: faz o build uma vez e roda o Vitest em modo watch. Alterações em `app/` exigem novo build.
 - Não edite `node_modules/` nem `.next/`; são diretórios gerados e ignorados pelo Git.
 
 ## Lint e formatação
@@ -28,6 +30,12 @@
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
 - Há um hook de pre-commit (Husky, em `.husky/pre-commit`) que roda o lint-staged nos arquivos em stage. A configuração fica na chave `lint-staged` do `package.json`: arquivos JS passam por `eslint --max-warnings=0 --fix` e depois `prettier --write`; os demais, por `prettier --ignore-unknown --write`. O hook é instalado pelo script `prepare` ao rodar `npm install`. Não use `--no-verify` para contornar falhas.
 - O workflow `.github/workflows/linting.yml` roda nos pull requests, em jobs separados, `npm run lint -- --max-warnings=0` e `npm run format:check`.
+
+## Testes
+
+- O Vitest é configurado em `vitest.config.mjs`; os testes ficam em `tests/**/*.test.js`.
+- `tests/global-setup.mjs` sobe o build com `next start` em uma porta livre e fornece a URL aos testes via `inject("baseUrl")`. Rodar `vitest` diretamente exige um build existente em `.next/`.
+- O workflow `.github/workflows/tests.yml` roda `npm test` nos pull requests.
 
 ## Implementação
 

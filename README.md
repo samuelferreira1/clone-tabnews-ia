@@ -18,6 +18,9 @@ Antes de abrir um pull request, rode:
 ```bash
 npm run lint
 npm run format:check
+npm test
 ```
 
-As mesmas verificações rodam automaticamente nos pull requests pelo GitHub Actions (`.github/workflows/linting.yml`).
+O `npm test` faz o build de produção e depois roda os testes do Vitest contra ele. Use `npm run test:watch` para reexecutar os testes ao editá-los.
+
+As mesmas verificações rodam automaticamente nos pull requests pelo GitHub Actions (`.github/workflows/linting.yml` e `.github/workflows/tests.yml`).
