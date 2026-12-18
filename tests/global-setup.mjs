@@ -17,6 +17,9 @@ async function getFreePort() {
 
 // Sobe o build de produção (`next start`) e informa a URL aos testes.
 export default async function setup(project) {
+  // O `next start` não lê `.env.development`. Variáveis já definidas prevalecem.
+  process.loadEnvFile(new URL("../.env.development", import.meta.url));
+
   const port = await getFreePort();
   const baseUrl = `http://127.0.0.1:${port}`;
   const nextBin = createRequire(import.meta.url).resolve("next/dist/bin/next");
