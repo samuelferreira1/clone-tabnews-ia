@@ -6,6 +6,7 @@
 - A página inicial fica em `app/page.js`; estilos globais ficam em `app/globals.css` e são importados por `app/layout.js`.
 - Rotas de API ficam em `app/api/v1/`, em arquivos `route.js`. O acesso ao banco passa por `infra/database.js`.
 - O banco local é um Postgres no Docker, definido em `compose.yaml`, com as credenciais em `.env.development`. Suba-o com `docker compose up -d --wait`.
+- Se `DATABASE_URL` existir (ex.: Preview da Vercel com banco do Neon), `infra/database.js` a usa no lugar das credenciais separadas, com SSL verificado.
 - O idioma padrão da interface é português do Brasil (`pt-BR`). Mantenha o atributo `lang` do layout coerente com o idioma da interface.
 - `CLAUDE.md` apenas importa este arquivo (`@AGENTS.md`). Mantenha as instruções aqui, não lá.
 - `.agents/skills/` contém skills de terceiros instaladas e registradas em `skills-lock.json`. Não edite nem formate esses arquivos manualmente.

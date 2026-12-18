@@ -22,6 +22,8 @@ docker compose down         # para o banco e mantém os dados
 
 As credenciais só são aplicadas na criação do banco. Para alterá-las depois, recrie-o com `docker compose down -v`, que **apaga os dados locais**.
 
+Se a variável `DATABASE_URL` estiver definida (como no Preview da Vercel, com um banco do Neon), ela tem prioridade sobre as credenciais separadas, e a conexão usa SSL com verificação do certificado.
+
 ## Verificações
 
 Antes de abrir um pull request, rode:
