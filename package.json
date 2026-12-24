@@ -37,5 +37,8 @@
       "prettier --write"
     ],
     "!(*.js|*.jsx|*.mjs|*.cjs)": "prettier --ignore-unknown --write"
+  },
+  "engines": {
+    "node": "26.x"
   }
 }
