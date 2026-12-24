@@ -1,4 +1,4 @@
-import { expect, inject, test } from "vitest";
+import { expect, inject, test, vi } from "vitest";
 
 const baseUrl = inject("baseUrl");
 
@@ -15,4 +15,22 @@ test("um endereço que não existe retorna 404", async () => {
   const response = await fetch(`${baseUrl}/endereco-que-nao-existe`);
 
   expect(response.status).toBe(404);
+});
+
+// ERROS PROPOSITAIS para verificar que o CI bloqueia o PR.
+const variavelNaoUsada = 42;
+
+test("um mock que o ESLint deve bloquear", async () => {
+  const fetchFalso = vi.fn().mockResolvedValue({ status: 200 });
+  const response = await fetchFalso(baseUrl);
+
+  expect(response.status).toBe(200);
+});
+
+test("um expect que nunca é executado", async () => {
+  const response = await fetch(baseUrl);
+
+  if (response.status === 999) {
+    expect(response.status).toBe(999);
+  }
 });
