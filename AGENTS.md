@@ -47,3 +47,10 @@
 - Prefira componentes de servidor; adicione a diretiva `"use client"` somente quando a funcionalidade precisar de estado, efeitos ou APIs do navegador.
 - Preserve HTML semântico e acessibilidade ao alterar a interface.
 - O confete da página inicial (`app/confetti.js`) não é exibido quando o usuário prefere movimento reduzido (`prefers-reduced-motion: reduce`). Esse comportamento é intencional; não o trate como bug.
+
+## Fluxo de trabalho (GitHub Flow)
+
+- Siga o GitHub Flow: a `main` está sempre pronta para deploy e não recebe commits diretos.
+- Antes de começar uma alteração, atualize a `main` (`git checkout main && git pull --ff-only`) e crie uma branch nova a partir dela, com nome descritivo (ex.: `feat/...`, `fix/...`, `docs/...`).
+- Faça commits pequenos na branch, envie-a ao `origin` e abra um pull request para a `main`. O merge só acontece depois que os workflows do PR passarem.
+- Depois do merge, apague a branch remota (`git push origin --delete <branch>`) e a local (`git checkout main && git pull --ff-only && git branch -d <branch>`).
