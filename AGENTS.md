@@ -28,7 +28,8 @@
 
 ## Lint e formatação
 
-- O ESLint usa flat config em `eslint.config.mjs`, com `eslint-config-next/core-web-vitals`, as regras recomendadas do `@vitest/eslint-plugin` (só em `tests/**/*.test.js`) e `eslint-config-prettier/flat` para evitar conflito com o Prettier.
+- O ESLint usa flat config em `eslint.config.mjs`, com as regras recomendadas do JavaScript (`js/recommended`, do `@eslint/js`), `eslint-config-next/core-web-vitals`, as regras recomendadas do `@vitest/eslint-plugin` (só em `tests/**/*.test.js`) e `eslint-config-prettier/flat` para evitar conflito com o Prettier.
+- Nos testes, o ESLint bloqueia mocks: `vitest/no-restricted-vi-methods` proíbe `vi.fn`, `vi.spyOn`, `vi.mock` e afins, e `vitest/no-mocks-import` proíbe importar de `__mocks__`.
 - O Prettier usa as regras padrão (`.prettierrc` vazio). Arquivos ignorados ficam em `.prettierignore`; o Prettier também respeita o `.gitignore`.
 - O `prettier` é instalado com versão exata no `package.json` para evitar mudanças de formatação entre versões.
 - Antes de concluir uma alteração, rode `npm run lint` e `npm run format:check`.
@@ -40,6 +41,7 @@
 - Toda rota precisa de um teste E2E, que acesse o servidor e o banco de verdade por HTTP. Não use mocks nem chame o handler diretamente. O caminho do teste espelha o da rota: `app/api/v1/status/route.js` é testada em `tests/api/v1/status.test.js`.
 - Os testes exigem o banco local no ar.
 - O Vitest é configurado em `vitest.config.mjs`; os testes ficam em `tests/**/*.test.js`.
+- O Vitest usa `expect.requireAssertions`: um teste que termina sem executar nenhum `expect` falha.
 - `tests/global-setup.mjs` sobe o build com `next start` em uma porta livre e fornece a URL aos testes via `inject("baseUrl")`. Também carrega o `.env.development`, que o `next start` não lê. Rodar `vitest` diretamente exige um build existente em `.next/`.
 - O workflow `.github/workflows/tests.yml` sobe o banco com Docker Compose e roda `npm test` nos pull requests.
 
