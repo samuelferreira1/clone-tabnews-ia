@@ -14,6 +14,7 @@
 ## Dependências e comandos
 
 - `package.json` e `package-lock.json` são as fontes de verdade para dependências e versões. Ao alterar dependências, mantenha ambos sincronizados.
+- A versão do Node.js é fixada em `engines.node` no `package.json` (26.x). Os workflows do CI a leem de lá (`node-version-file: package.json`), e o `.nvmrc` traz a mesma versão para o nvm (`nvm use`). Ao trocar a versão, atualize ambos.
 - Use os scripts já definidos no `package.json`:
   - `npm run dev`: servidor de desenvolvimento.
   - `npm run build`: build de produção.
